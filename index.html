@@ -8,6 +8,9 @@
 <meta name="description" content="VAR СЕРВИС в Королёве: слесарный ремонт, двигатели и дизели, АКПП, кузов и покраска, шиномонтаж и хранение шин. Гарантия на работы и материалы.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preconnect" href="https://imgdb.io">
+<link rel="preload" as="image" href="https://imgdb.io/i/VSisyhY.png" fetchpriority="high">
+<link rel="preload" as="image" href="https://imgdb.io/i/-KJDnuY.png">
 <link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;700;900&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
 :root{
@@ -126,12 +129,14 @@ filter:brightness(var(--b,1)) saturate(1.05) contrast(1.05);opacity:0;transition
 .shot::before{content:"";position:absolute;inset:0;z-index:3;pointer-events:none;opacity:.18;mix-blend-mode:overlay;background-image:var(--noise);background-size:160px 160px}
 .shot.loading{background-image:linear-gradient(110deg,#161C28 30%,#232B3B 50%,#161C28 70%);background-size:220% 100%;animation:shim 1.4s linear infinite}
 @keyframes shim{to{background-position:-220% 0}}
-.plate{position:absolute;inset:0;z-index:1;display:none;flex-direction:column;justify-content:space-between;padding:16px;background:linear-gradient(150deg,#232C3D,#111520 58%,#2A1B18)}
+.plate{position:absolute;inset:0;z-index:1;display:none;flex-direction:column;justify-content:space-between;gap:10px;padding:16px;background:linear-gradient(150deg,#232C3D,#111520 58%,#2A1B18)}
 .shot.empty .plate{display:flex}
 .shot.empty::after{background:linear-gradient(180deg,rgba(8,10,16,.15),rgba(8,10,16,.8)),repeating-linear-gradient(-45deg,rgba(255,94,26,.07) 0 14px,transparent 14px 28px)}
 .plate .no{font-family:var(--disp);font-weight:900;font-size:clamp(26px,6vw,54px);line-height:1;color:transparent;-webkit-text-stroke:1.6px rgba(255,138,61,.5)}
 .plate .hintline{display:flex;align-items:center;gap:8px;font-size:11px;font-weight:800;letter-spacing:1.4px;text-transform:uppercase;color:rgba(255,255,255,.62)}
 .plate .hintline i{width:22px;height:2px;background:linear-gradient(90deg,var(--acc),var(--amber));flex:none}
+.plate-note{display:none;font-size:11px;font-weight:600;color:rgba(255,180,140,.85);line-height:1.45}
+.shot.empty .plate-note.show{display:block}
 .shot-cap{position:absolute;left:0;right:0;bottom:0;z-index:4;padding:14px 16px;display:flex;align-items:flex-end;gap:10px;color:#fff;pointer-events:none}
 .shot-cap b{font-family:var(--disp);font-size:12px;letter-spacing:.5px;text-transform:uppercase;line-height:1.3;text-shadow:0 2px 10px rgba(0,0,0,.7)}
 .shot-cap small{display:block;font-family:var(--body);font-size:11.5px;font-weight:600;opacity:.85;text-transform:none;letter-spacing:0;margin-top:3px}
@@ -779,7 +784,7 @@ html{scroll-behavior:auto}
   <div class="lb-hd">
     <b id="lbTitle">Фото</b><span class="cnt" id="lbCnt">1 / 2</span>
     <span class="sp">
-      <button class="lb-btn" id="lbDl" aria-label="Скачать фото"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m0 0l-5-5m5 5l5-5M4 21h16"/></svg></button>
+      <button class="lb-btn" id="lbDl" aria-label="Открыть оригинал"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 01-1 1H5a1 1 0 01-1-1V7a1 1 0 011-1h5"/></svg></button>
       <button class="lb-btn" id="lbClose" aria-label="Закрыть"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
     </span>
   </div>
@@ -840,16 +845,6 @@ html{scroll-behavior:auto}
 <div class="toast" id="toast"></div>
 
 <script>
-/*__PHOTOS_START__*/
-const EMBEDDED_PHOTOS = {};
-/*__PHOTOS_END__*/
-/*__LOOKS_START__*/
-const EMBEDDED_LOOKS = {};
-/*__LOOKS_END__*/
-/*__SCRIM_START__*/
-const EMBEDDED_SCRIM = 74;
-/*__SCRIM_END__*/
-
 const CONFIG = {
   name:"VAR СЕРВИС", tagline:"автотехцентр полного цикла",
   city:"Королёв", cityIn:"Королёве",
@@ -857,7 +852,11 @@ const CONFIG = {
   telegramUser:"varservice1", whatsapp:"79645845757",
   addressFull:"г. Королёв, ул. Горького, 14Г, стр. 2",
   landmark:"За магазином «Пятёрочка» у д. 14Б, заезд со стороны ул. Горького",
-  photos:{ bay:"", trust:"" },
+  /* ФОТО ЦЕХА: прямые ссылки imgdb.io (формат /i/<id>.png), бессрочные */
+  photos:{
+    bay:"https://imgdb.io/i/VSisyhY.png",
+    trust:"https://imgdb.io/i/-KJDnuY.png"
+  },
   schedule:[
     {open:"09:00",close:"21:00",off:false},{open:"09:00",close:"21:00",off:false},
     {open:"09:00",close:"21:00",off:false},{open:"09:00",close:"21:00",off:false},
@@ -872,8 +871,8 @@ const DEFAULT_SCHEDULE=JSON.parse(JSON.stringify(CONFIG.schedule));
 try{const s=JSON.parse(localStorage.getItem("var_schedule")||"null");if(Array.isArray(s)&&s.length===7)CONFIG.schedule=s;}catch(e){}
 
 const PH={
-  bay:{n:"01",t:"Ремзона и подъёмники",s:"Посты обслуживания, дефектовка на подъёмнике",tag:"Цех",u:"photo-1503376780353-7e6692767b70"},
-  trust:{n:"02",t:"Фон «Почему нам доверяют»",s:"Общий план цеха, инструмент, подъёмник",tag:"Фон секции",u:"photo-1487754180451-c456f719a1fc"}
+  bay:{n:"01",t:"Ремзона и подъёмники",s:"Посты обслуживания, дефектовка на подъёмнике",tag:"Цех"},
+  trust:{n:"02",t:"Фон «Почему нам доверяют»",s:"Общий план цеха, инструмент, подъёмник",tag:"Фон секции"}
 };
 const KEYS=Object.keys(PH);
 const BRANDS={
@@ -937,21 +936,11 @@ for(let i=0;i<4;i++){const w=Math.max(document.body.scrollWidth,root.scrollWidth
 const c=parseFloat(getComputedStyle(root).getPropertyValue("--fit"))||1;root.style.setProperty("--fit",Math.max(.62,c*(vw/w)*.99).toFixed(4));}}
 let fitTimer;const queueFit=()=>{clearTimeout(fitTimer);fitTimer=setTimeout(autoFit,90);};
 
-const LOOK_DEF={z:102,fx:50,fy:50,b:100};
-const LOOKS={};KEYS.forEach(k=>LOOKS[k]={...LOOK_DEF,...(EMBEDDED_LOOKS[k]||{})});
-let SCRIM=EMBEDDED_SCRIM;
+const LOOKS={bay:{z:102,fx:50,fy:50,b:100},trust:{z:105,fx:50,fy:45,b:100}};
+const SCRIM=74;
 const RESOLVED={};
-function ownSrc(k){return EMBEDDED_PHOTOS[k]||CONFIG.photos[k]||"";}
-function chain(k){
-  const p=PH[k],arr=[],own=ownSrc(k);
-  if(own)arr.push(own);
-  arr.push(`img/${k}.jpg`,`img/${k}.jpeg`,`img/${k}.png`,`img/${k}.webp`);
-  const base=`images.unsplash.com/${p.u}?auto=format&fit=crop&crop=entropy&w=1600&q=72`;
-  arr.push("https://"+base,"https://wsrv.nl/?url="+encodeURIComponent(base)+"&w=1600&output=jpg");
-  return arr;
-}
 function applyLook(k){
-  const L=LOOKS[k]||LOOK_DEF;
+  const L=LOOKS[k];
   $$(`[data-slot="${k}"]`).forEach(el=>{
     el.style.setProperty("--z",(L.z/100).toFixed(2));
     el.style.setProperty("--fx",L.fx+"%");
@@ -960,10 +949,17 @@ function applyLook(k){
   });
 }
 function applyScrim(){$("#trustScrim").style.setProperty("--scrim",(SCRIM/100).toFixed(2));}
+function chain(k){
+  const arr=[];
+  if(CONFIG.photos[k])arr.push(CONFIG.photos[k]);
+  arr.push(`img/${k}.jpg`,`img/${k}.jpeg`,`img/${k}.png`,`img/${k}.webp`);
+  return arr;
+}
 function slotInner(k,mode){
   const p=PH[k];
+  const plate=`<div class="plate"><span class="no">${p.n}</span><span class="plate-note">Фото недоступно: проверьте ссылку в CONFIG.photos или положите файл в папку img рядом с сайтом</span><span class="hintline"><i></i>${esc(p.tag)}</span></div>`;
   const cap=mode==="full"?`<div class="shot-cap"><b>${esc(p.t)}<small>${esc(p.s)}</small></b><span class="shot-tag">${esc(p.tag)}</span></div>`:"";
-  return `<img data-photo="${k}" alt="${esc(p.t)} — ${esc(p.s)}" decoding="async">${cap}`;
+  return `<img data-photo="${k}" alt="${esc(p.t)} — ${esc(p.s)}" decoding="async"${k==="bay"?' fetchpriority="high"':""}>${plate}${cap}`;
 }
 function loadInto(img){
   const k=img.dataset.photo,box=img.closest(".shot");if(!PH[k]||!box)return;
@@ -971,12 +967,13 @@ function loadInto(img){
   img._stop=()=>{stopped=true;clearTimeout(timer);};
   const finish=ok=>{clearTimeout(timer);box.classList.remove("loading");
     box.classList.toggle("ready",ok);box.classList.toggle("empty",!ok);
+    const note=box.querySelector(".plate-note");if(note)note.classList.toggle("show",!ok);
     if(ok)RESOLVED[k]=img.currentSrc||img.src;};
   const next=()=>{
     if(stopped)return;clearTimeout(timer);
     if(i>=urls.length){img.removeAttribute("src");finish(false);return;}
     const url=urls[i++];
-    if(/^https?:/.test(url))timer=setTimeout(next,7000);
+    if(/^https?:/.test(url))timer=setTimeout(next,12000);
     img.onload=()=>{if(stopped)return;if(img.naturalWidth>2)finish(true);else next();};
     img.onerror=()=>{if(!stopped)next();};
     img.src=url;
@@ -1230,7 +1227,7 @@ ticking=false;});},{passive:true});
 /* ---------- лайтбокс ---------- */
 let lbIdx=0,lbOpen=false,lbList=[...KEYS];
 function lbShow(i){lbIdx=(i+lbList.length)%lbList.length;const k=lbList[lbIdx];
-const im=$("#lbImg");im.src=ownSrc(k)||RESOLVED[k]||chain(k)[0];im.alt=PH[k].t;
+const im=$("#lbImg");im.src=RESOLVED[k]||CONFIG.photos[k]||"";im.alt=PH[k].t;
 $("#lbTitle").textContent=PH[k].t;$("#lbCap").textContent=PH[k].s;
 $("#lbCnt").textContent=(lbIdx+1)+" / "+lbList.length;}
 function lbOpenAt(k){lbList=[...KEYS];lbOpen=true;lbShow(lbList.indexOf(k));
@@ -1241,8 +1238,8 @@ document.body.classList.remove("lock","lb-open");}
 $("#lbClose").addEventListener("click",lbClose);
 $("#lbPrev").addEventListener("click",()=>lbShow(lbIdx-1));
 $("#lbNext").addEventListener("click",()=>lbShow(lbIdx+1));
-$("#lbDl").addEventListener("click",()=>{const k=lbList[lbIdx];const src=ownSrc(k)||RESOLVED[k];
-if(src)window.open(src,"_blank","noopener");else toast("Не удалось открыть фото");});
+$("#lbDl").addEventListener("click",()=>{const k=lbList[lbIdx];const src=RESOLVED[k]||CONFIG.photos[k];
+if(src)window.open(src,"_blank","noopener");else toast("Фото ещё не загрузилось");});
 $("#lb").addEventListener("click",e=>{if(e.target===$("#lb")||e.target.classList.contains("lb-body"))lbClose();});
 addEventListener("keydown",e=>{if(!lbOpen)return;
 if(e.key==="Escape")lbClose();if(e.key==="ArrowLeft")lbShow(lbIdx-1);if(e.key==="ArrowRight")lbShow(lbIdx+1);});
