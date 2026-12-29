@@ -8,12 +8,10 @@
 <meta name="description" content="VAR СЕРВИС в Королёве: слесарный ремонт, двигатели и дизели, АКПП, кузов и покраска, шиномонтаж и хранение шин. Гарантия на работы и материалы.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="preconnect" href="https://i.imgdb.io">
-<link rel="preconnect" href="https://imgdb.io">
 <link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;700;900&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
 :root{
---acc:#FF5E1A;--acc2:#FF8A3D;--amber:#E8A328;--ok:#16A34A;--danger:#DC2626;--info:#2563EB;--cyan:#0EA5E9;--violet:#7C3AED;--steel:#5B6B85;
+--acc:#FF5E1A;--acc2:#FF8A3D;--amber:#E8A328;--ok:#16A34A;--danger:#DC2626;--info:#2563EB;--cyan:#0EA5E9;--violet:#7C3AED;
 --disp:'Unbounded',system-ui,sans-serif;--body:'Inter',system-ui,sans-serif;
 --hh:96px;--fit:1;--r:14px;
 --noise:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)' opacity='.55'/%3E%3C/svg%3E");
@@ -356,7 +354,6 @@ background:linear-gradient(180deg,rgba(8,10,16,.96),rgba(10,13,20,.72) 40%,rgba(
 .maplinks{display:flex;flex-wrap:wrap;gap:8px;padding:12px 14px;border-top:1px solid var(--line)}
 .maplinks a{flex:1 1 130px;text-align:center;min-height:42px;display:inline-flex;align-items:center;justify-content:center;gap:7px;border:1.5px solid var(--line);border-radius:10px;font-size:12.5px;font-weight:700;color:var(--mut);padding:9px 12px;background:var(--card)}
 .maplinks a:hover{border-color:var(--acc);color:var(--acc);transform:translateY(-2px)}
-.ext-shot{aspect-ratio:16/7;border:1px solid var(--line);box-shadow:var(--shadow-m);margin-bottom:16px}
 footer{position:relative;z-index:1;border-top:1px solid var(--line);background:var(--bg2);padding:26px 0}
 .ft{display:flex;flex-wrap:wrap;align-items:center;gap:14px;font-size:13px;color:var(--mut)}
 .ft nav{display:flex;flex-wrap:wrap;gap:14px}
@@ -404,8 +401,6 @@ body.modal-open .mbar,body.lb-open .mbar{transform:translateY(150%)}
 .callfact i{width:7px;height:7px;border-radius:50%;background:var(--ok);flex:none;margin-top:8px}
 .toast{position:fixed;left:50%;bottom:calc(96px + env(safe-area-inset-bottom));transform:translate(-50%,20px);z-index:300;background:var(--card);border:1px solid var(--ok);color:var(--txt);border-radius:12px;padding:12px 18px;font-size:13.5px;font-weight:700;box-shadow:var(--shadow-l);opacity:0;pointer-events:none;transition:.3s;max-width:calc(100% - 32px);text-align:center}
 .toast.show{opacity:1;transform:translate(-50%,0)}
-.busybar{position:fixed;top:0;left:0;right:0;z-index:320;display:none;padding:12px 16px;background:linear-gradient(135deg,var(--violet),var(--info));color:#fff;font-weight:800;font-size:13.5px;text-align:center;box-shadow:var(--shadow-m)}
-.busybar.on{display:block}
 .lb{position:fixed;inset:0;z-index:250;display:flex;flex-direction:column;background:rgba(6,8,12,.95);backdrop-filter:blur(10px);opacity:0;pointer-events:none;transition:opacity .3s}
 .lb.show{opacity:1;pointer-events:auto}
 .lb-hd{display:flex;align-items:center;gap:12px;padding:14px clamp(12px,3vw,22px);color:#fff;border-bottom:1px solid rgba(255,255,255,.1)}
@@ -490,7 +485,6 @@ html{scroll-behavior:auto}
 </head>
 <body>
 <div id="aura"></div><div class="gridbg"></div><div id="prog"></div>
-<div class="busybar" id="busybar">Загрузка…</div>
 
 <header id="hdr">
   <div class="wrap hd">
@@ -846,12 +840,15 @@ html{scroll-behavior:auto}
 <div class="toast" id="toast"></div>
 
 <script>
-/* ===== ФОТО: жёстко прописаны ссылки с imgdb.io ===== */
-const PHOTOS = {
-  bay:   ["https://i.imgdb.io/VSisyhY.png","https://imgdb.io/i/VSisyhY.png"],
-  trust: ["https://i.imgdb.io/-KJDnuY.png","https://imgdb.io/i/-KJDnuY.png"]
-};
-const SCRIM_VAL = 74;
+/*__PHOTOS_START__*/
+const EMBEDDED_PHOTOS = {};
+/*__PHOTOS_END__*/
+/*__LOOKS_START__*/
+const EMBEDDED_LOOKS = {};
+/*__LOOKS_END__*/
+/*__SCRIM_START__*/
+const EMBEDDED_SCRIM = 74;
+/*__SCRIM_END__*/
 
 const CONFIG = {
   name:"VAR СЕРВИС", tagline:"автотехцентр полного цикла",
@@ -860,6 +857,7 @@ const CONFIG = {
   telegramUser:"varservice1", whatsapp:"79645845757",
   addressFull:"г. Королёв, ул. Горького, 14Г, стр. 2",
   landmark:"За магазином «Пятёрочка» у д. 14Б, заезд со стороны ул. Горького",
+  photos:{ bay:"", trust:"" },
   schedule:[
     {open:"09:00",close:"21:00",off:false},{open:"09:00",close:"21:00",off:false},
     {open:"09:00",close:"21:00",off:false},{open:"09:00",close:"21:00",off:false},
@@ -874,8 +872,8 @@ const DEFAULT_SCHEDULE=JSON.parse(JSON.stringify(CONFIG.schedule));
 try{const s=JSON.parse(localStorage.getItem("var_schedule")||"null");if(Array.isArray(s)&&s.length===7)CONFIG.schedule=s;}catch(e){}
 
 const PH={
-  bay:{n:"01",t:"Ремзона и подъёмники",s:"Посты обслуживания, дефектовка на подъёмнике",tag:"Цех"},
-  trust:{n:"02",t:"Фон «Почему нам доверяют»",s:"Общий план цеха, инструмент, подъёмник",tag:"Фон секции"}
+  bay:{n:"01",t:"Ремзона и подъёмники",s:"Посты обслуживания, дефектовка на подъёмнике",tag:"Цех",u:"photo-1503376780353-7e6692767b70"},
+  trust:{n:"02",t:"Фон «Почему нам доверяют»",s:"Общий план цеха, инструмент, подъёмник",tag:"Фон секции",u:"photo-1487754180451-c456f719a1fc"}
 };
 const KEYS=Object.keys(PH);
 const BRANDS={
@@ -938,14 +936,22 @@ function autoFit(){const vw=root.clientWidth;root.style.setProperty("--fit","1")
 for(let i=0;i<4;i++){const w=Math.max(document.body.scrollWidth,root.scrollWidth);if(w<=vw+1)break;
 const c=parseFloat(getComputedStyle(root).getPropertyValue("--fit"))||1;root.style.setProperty("--fit",Math.max(.62,c*(vw/w)*.99).toFixed(4));}}
 let fitTimer;const queueFit=()=>{clearTimeout(fitTimer);fitTimer=setTimeout(autoFit,90);};
-function saveBlob(blob,name){const u=URL.createObjectURL(blob);const a=document.createElement("a");
-a.href=u;a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),8000);}
 
-const LOOKS={bay:{z:102,fx:50,fy:50,b:100},trust:{z:105,fx:50,fy:45,b:100}};
-let SCRIM=SCRIM_VAL;
+const LOOK_DEF={z:102,fx:50,fy:50,b:100};
+const LOOKS={};KEYS.forEach(k=>LOOKS[k]={...LOOK_DEF,...(EMBEDDED_LOOKS[k]||{})});
+let SCRIM=EMBEDDED_SCRIM;
 const RESOLVED={};
+function ownSrc(k){return EMBEDDED_PHOTOS[k]||CONFIG.photos[k]||"";}
+function chain(k){
+  const p=PH[k],arr=[],own=ownSrc(k);
+  if(own)arr.push(own);
+  arr.push(`img/${k}.jpg`,`img/${k}.jpeg`,`img/${k}.png`,`img/${k}.webp`);
+  const base=`images.unsplash.com/${p.u}?auto=format&fit=crop&crop=entropy&w=1600&q=72`;
+  arr.push("https://"+base,"https://wsrv.nl/?url="+encodeURIComponent(base)+"&w=1600&output=jpg");
+  return arr;
+}
 function applyLook(k){
-  const L=LOOKS[k]||{z:102,fx:50,fy:50,b:100};
+  const L=LOOKS[k]||LOOK_DEF;
   $$(`[data-slot="${k}"]`).forEach(el=>{
     el.style.setProperty("--z",(L.z/100).toFixed(2));
     el.style.setProperty("--fx",L.fx+"%");
@@ -959,18 +965,18 @@ function slotInner(k,mode){
   const cap=mode==="full"?`<div class="shot-cap"><b>${esc(p.t)}<small>${esc(p.s)}</small></b><span class="shot-tag">${esc(p.tag)}</span></div>`:"";
   return `<img data-photo="${k}" alt="${esc(p.t)} — ${esc(p.s)}" decoding="async">${cap}`;
 }
-function loadInto(img,thumb){
+function loadInto(img){
   const k=img.dataset.photo,box=img.closest(".shot");if(!PH[k]||!box)return;
-  const urls=PHOTOS[k]||[];let i=0,timer=null,stopped=false;
+  const urls=chain(k);let i=0,timer=null,stopped=false;
   img._stop=()=>{stopped=true;clearTimeout(timer);};
   const finish=ok=>{clearTimeout(timer);box.classList.remove("loading");
     box.classList.toggle("ready",ok);box.classList.toggle("empty",!ok);
-    if(ok&&!thumb)RESOLVED[k]=img.currentSrc||img.src;};
+    if(ok)RESOLVED[k]=img.currentSrc||img.src;};
   const next=()=>{
     if(stopped)return;clearTimeout(timer);
     if(i>=urls.length){img.removeAttribute("src");finish(false);return;}
     const url=urls[i++];
-    timer=setTimeout(next,8000);
+    if(/^https?:/.test(url))timer=setTimeout(next,7000);
     img.onload=()=>{if(stopped)return;if(img.naturalWidth>2)finish(true);else next();};
     img.onerror=()=>{if(!stopped)next();};
     img.src=url;
@@ -981,18 +987,19 @@ function mountSlot(el,k){
   const mode=el.classList.contains("bare")?"bare":"full";
   const old=el.querySelector("img");if(old&&old._stop)old._stop();
   el.dataset.slot=k;el.classList.add("loading");el.classList.remove("ready","empty");
-  el.innerHTML=slotInner(k,mode);applyLook(k);loadInto(el.querySelector("img"),false);
+  el.innerHTML=slotInner(k,mode);applyLook(k);loadInto(el.querySelector("img"));
 }
 function mountAll(){$$("[data-slot]").forEach(el=>{const k=el.dataset.slot;if(PH[k]&&!el.dataset.mounted){el.dataset.mounted="1";mountSlot(el,k);}});}
-/* ---------- разметка ---------- */
 mountAll();applyScrim();
 $("#trustView").addEventListener("click",()=>lbOpenAt("trust"));
 $("#heroShot").addEventListener("click",()=>lbOpenAt("bay"));
+
 /* ---------- тема ---------- */
 function applyTheme(t){root.setAttribute("data-theme",t);try{localStorage.setItem("var_theme",t)}catch(e){}
 document.querySelector('meta[name="theme-color"]').setAttribute("content",t==="dark"?"#0B0D12":"#F5F6FA");}
 (function(){let t="light";try{const s=localStorage.getItem("var_theme");if(s==="light"||s==="dark")t=s}catch(e){}applyTheme(t)})();
 $("#themeBtn").addEventListener("click",()=>applyTheme(root.getAttribute("data-theme")==="dark"?"light":"dark"));
+
 /* ---------- график ---------- */
 const sim={day:-1,min:720,on:false};
 const toMin=t=>{const p=String(t).split(":");return(+p[0])*60+(+p[1])};
@@ -1089,6 +1096,7 @@ $("#schedWeek").addEventListener("click",()=>{CONFIG.schedule=CONFIG.schedule.ma
 $("#schedReset").addEventListener("click",()=>{CONFIG.schedule=JSON.parse(JSON.stringify(DEFAULT_SCHEDULE));saveSchedule();buildSchedule();lastBayKey="";paintStatus();toast("График сброшен");});
 (function(){const n=new Date();sim.min=n.getHours()*60+n.getMinutes();$("#simTime").value=sim.min;$("#simOut").textContent=toHHMM(sim.min);})();
 paintStatus();setInterval(paintStatus,1000);
+
 /* ---------- CONFIG → DOM ---------- */
 $$("[data-cfg]").forEach(el=>{const v=CONFIG[el.dataset.cfg];if(v!=null)el.textContent=v;});
 ["#callBtn","#callBtn2","#callBtn3","#callBtn4","#callBtn5","#callBig","#callNum","#phoneLink"].forEach(s=>{const e=$(s);if(e)e.href="tel:"+CONFIG.phoneRaw;});
@@ -1108,6 +1116,7 @@ const hdr=$("#hdr"),syncHeader=()=>root.style.setProperty("--hh",hdr.offsetHeigh
 syncHeader();if(window.ResizeObserver)new ResizeObserver(()=>{syncHeader();queueFit()}).observe(hdr);
 const tkItems=["Любая техника","Диагностика","ТО от 500 ₽","Кузов","Покраска","Шиномонтаж","Хранение шин","Дизели","Гарантия"];
 const tkHTML=tkItems.map(t=>`<span>${t}<i>⚙</i></span>`).join("");$("#tk").innerHTML=tkHTML+tkHTML;
+
 /* ---------- калькулятор ---------- */
 const state={brand:"Легковой автомобиль",model:"Kia / Hyundai",fuel:"petrol",gear:"mt",km:90000,parts:"none",urgent:false,sel:new Set()};
 $("#selBrand").innerHTML=Object.keys(BRANDS).map(b=>`<option${b===state.brand?" selected":""}>${b}</option>`).join("");
@@ -1177,6 +1186,7 @@ catch(e){const a=document.createElement("textarea");a.value=t;a.style.position="
 try{document.execCommand("copy");toast("Смета скопирована")}catch(_){toast("Скопируйте вручную из Telegram")}a.remove();}});
 $("#tgQuoteBtn").addEventListener("click",()=>{const url=TG+"?text="+encodeURIComponent(quoteText());
 const w=window.open(url,"_blank","noopener");if(!w){navigator.clipboard?.writeText(url).catch(()=>{});toast("Всплывающее окно заблокировано — ссылка скопирована");}});
+
 /* ---------- прайс ---------- */
 const tabNames=Object.keys(PRICE);
 $("#tabs").innerHTML=tabNames.map((n,i)=>`<button class="tab ${i===0?"on":""}" role="tab" aria-selected="${i===0}" data-tab="${i}">${n}</button>`).join("");
@@ -1188,12 +1198,14 @@ $("#tabs").addEventListener("click",e=>{const b=e.target.closest(".tab");if(!b)r
 $$(".tab").forEach(t=>{t.classList.remove("on");t.setAttribute("aria-selected","false")});
 b.classList.add("on");b.setAttribute("aria-selected","true");
 b.scrollIntoView({block:"nearest",inline:"center",behavior:RM?"auto":"smooth"});renderTab(+b.dataset.tab);});
+
 /* ---------- FAQ ---------- */
 $("#faq").innerHTML=FAQ.map((f,i)=>`<div class="fq"><button class="fq-q" aria-expanded="false" aria-controls="fa${i}">${f[0]}<i>+</i></button><div class="fq-a" id="fa${i}"><p>${f[1]}</p></div></div>`).join("");
 $("#faq").addEventListener("click",e=>{const q=e.target.closest(".fq-q");if(!q)return;
 const it=q.parentElement,a=it.querySelector(".fq-a"),was=it.classList.contains("open");
 $$(".fq.open").forEach(o=>{o.classList.remove("open");o.querySelector(".fq-a").style.maxHeight=null;o.querySelector(".fq-q").setAttribute("aria-expanded","false")});
 if(!was){it.classList.add("open");a.style.maxHeight=a.scrollHeight+"px";q.setAttribute("aria-expanded","true");}});
+
 /* ---------- reveal / spy / parallax ---------- */
 const io=new IntersectionObserver(es=>es.forEach(en=>{if(!en.isIntersecting)return;en.target.classList.add("in");
 en.target.querySelectorAll("[data-count]").forEach(c=>{const to=+c.dataset.count;
@@ -1214,10 +1226,11 @@ const tr=$("#trust").getBoundingClientRect();
 if(trustBg&&tr.top<innerHeight&&tr.bottom>0){const p=(innerHeight-tr.top)/(innerHeight+tr.height);
 trustBg.style.setProperty("--fy",(LOOKS.trust.fy+(p-.5)*14).toFixed(1)+"%");}}
 ticking=false;});},{passive:true});
+
 /* ---------- лайтбокс ---------- */
 let lbIdx=0,lbOpen=false,lbList=[...KEYS];
 function lbShow(i){lbIdx=(i+lbList.length)%lbList.length;const k=lbList[lbIdx];
-const im=$("#lbImg");im.src=RESOLVED[k]||(PHOTOS[k]&&PHOTOS[k][0])||"";im.alt=PH[k].t;
+const im=$("#lbImg");im.src=ownSrc(k)||RESOLVED[k]||chain(k)[0];im.alt=PH[k].t;
 $("#lbTitle").textContent=PH[k].t;$("#lbCap").textContent=PH[k].s;
 $("#lbCnt").textContent=(lbIdx+1)+" / "+lbList.length;}
 function lbOpenAt(k){lbList=[...KEYS];lbOpen=true;lbShow(lbList.indexOf(k));
@@ -1228,11 +1241,12 @@ document.body.classList.remove("lock","lb-open");}
 $("#lbClose").addEventListener("click",lbClose);
 $("#lbPrev").addEventListener("click",()=>lbShow(lbIdx-1));
 $("#lbNext").addEventListener("click",()=>lbShow(lbIdx+1));
-$("#lbDl").addEventListener("click",()=>{const k=lbList[lbIdx];const src=RESOLVED[k]||(PHOTOS[k]&&PHOTOS[k][0]);
+$("#lbDl").addEventListener("click",()=>{const k=lbList[lbIdx];const src=ownSrc(k)||RESOLVED[k];
 if(src)window.open(src,"_blank","noopener");else toast("Не удалось открыть фото");});
 $("#lb").addEventListener("click",e=>{if(e.target===$("#lb")||e.target.classList.contains("lb-body"))lbClose();});
 addEventListener("keydown",e=>{if(!lbOpen)return;
 if(e.key==="Escape")lbClose();if(e.key==="ArrowLeft")lbShow(lbIdx-1);if(e.key==="ArrowRight")lbShow(lbIdx+1);});
+
 /* ---------- модалки ---------- */
 let lastFocus=null,opened=null;
 function lock(on){document.body.classList.toggle("lock",on);document.body.classList.toggle("modal-open",on);}
@@ -1264,6 +1278,7 @@ callTimer=setTimeout(()=>{if(!opened&&!lbOpen&&state.sel.size)openCall();},28000
 document.addEventListener("mouseleave",e=>{if(e.clientY>8||innerWidth<900||opened||lbOpen)return;
 let done=false;try{done=sessionStorage.getItem("var_call_shown")==="1"}catch(_){}
 if(!done&&state.sel.size)openCall();});
+
 /* ---------- форма ---------- */
 const phoneInp=$("#fPhone");
 phoneInp.addEventListener("focus",()=>{if(!phoneInp.value)phoneInp.value="+7 (";});
@@ -1285,6 +1300,7 @@ $("#doneTxt").innerHTML=`<b>${esc(name.value.trim())}</b>, заявка сфор
 $("#mForm").style.display="none";$("#mDone").classList.add("show");
 try{sessionStorage.setItem("var_call_shown","1")}catch(e){}
 clearTimeout(callTimer);const card=$("#modal .mcard");if(card)card.scrollTop=0;});
+
 /* ---------- boot ---------- */
 render();autoFit();
 addEventListener("resize",()=>{syncHeader();syncBar();queueFit();
